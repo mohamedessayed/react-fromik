@@ -1,10 +1,22 @@
 import { Formik } from "formik";
+import { useContext, useEffect } from "react";
 
 import * as Yup from 'yup';
+import { userContext } from "../context/UserContext";
 
 
 
 export default function ContactsUsingFormik() {
+
+    const {user,setUser} = useContext(userContext);
+
+    useEffect(() => {
+      setTimeout(()=>{
+        setUser('Walid')
+      },5000)
+    }, [])
+    
+    
 
     const initvlaues = {
                 userFav: '',
@@ -24,6 +36,10 @@ export default function ContactsUsingFormik() {
 
 
     return <div className='container mx-auto py-6'>
+
+        <div className="text-center mb-6">
+        Hello, {user}
+    </div>
 
         <Formik
             initialValues={initvlaues}

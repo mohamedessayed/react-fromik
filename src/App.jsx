@@ -3,6 +3,7 @@ import { Route, Routes } from "react-router"
 import ContactsUsingFormik from "./pages/ContactsUsingFormik"
 import Home from "./pages/Home"
 import Nav from "./components/Layout/Nav"
+import UserContextProvider from "./context/UserContext"
 
 
 function App(){
@@ -15,8 +16,8 @@ function App(){
 
   <Routes>
 
-    <Route index element={<Home />} />
-    <Route path="/contact" element={<ContactsUsingFormik />} />
+    <Route index element={<UserContextProvider><Home /></UserContextProvider>} />
+    <Route path="/contact" element={<UserContextProvider><ContactsUsingFormik /></UserContextProvider>} />
 
 
   </Routes>
